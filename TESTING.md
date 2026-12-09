@@ -37,3 +37,17 @@ Short smoke runs (≤60 s each, one thread) in a fresh copy of the repository, f
 | `p1_independent/fd4_fold.py` | `smoke 1024` | ran, 3 s |
 | `sigma_stress_p1/validate.py` | default | ran, 12 s; $\alpha^*$ at $N=1024$: 3.5470268842, $N=2048$: 3.5469847291 (stored values) |
 | `figures/fig8_bifdiag_v2.py` | full | Fig 8 of version 2 pixel-identical |
+
+## Version 3 update (9 December 2026)
+
+| Script | Setting | Result |
+|---|---|---|
+| all 79 `.py` files | `python -m py_compile` | all compile |
+| `figures/fig8_bifdiag_layout.py` (version-3 Fig. 8) | full run from `data/` | output pixel-identical to `paper/assets_v3/r12_bifdiag_final_v3_en_layout.png` |
+| `NavSt_neural/sat/test_sat.py` | default, 2 s | jvp rel. err. 1.4e-10; S=None F diff vs LinModel 0.0 |
+| `NavSt_neural/kernel/sanity0.py` | default, 1 s | $N=1024$, $\ell=0$: fold $\alpha^*=3.5470268842$ (audit 3.5470268842); $N=2048$: $a_{fold}$(α=0.7778)=1.6378750102 (stored value) |
+| `NavSt_neural/sanity_kernel.py` | default, 2 s | runs; kernel-length table printed |
+| `v2_numerics/T17/fold_hom.py` | `smoke 1024 ell 0.0` | $\alpha^*=3.5470268842163066$, conv=True |
+| `v2_numerics/T17/edge_hom.py` | `smoke 1024 ell 0.0`, 3 s | $a_e=1.63791627201464$, equal to the stored `edge_ell1024.json` (par 0.0) |
+
+The paths in `code/NavSt_neural/` and `code/v2_numerics/T17/` were changed from absolute `/workspace/...` paths to paths relative to the script file; content otherwise unchanged.

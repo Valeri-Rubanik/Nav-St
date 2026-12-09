@@ -1,0 +1,12 @@
+ell1024 points [(0.7526, np.float64(1.7090573511)), (0.7626, np.float64(1.7091153664)), (0.7726, np.float64(1.7091347535)), (0.7826, np.float64(1.7091168737)), (0.7926, np.float64(1.7090630244))]
+   my stored a_e 1.7091347362 alpha_e 0.7725993 | quad refit a_e 1.7091347811 (vertex shift 3.45e-04) | deg4 a_e 1.7091347573 alpha_e 0.7727421
+ell_2048 points [(0.75268, np.float64(1.7090087296)), (0.76268, np.float64(1.7090667338)), (0.77268, np.float64(1.7090861171)), (0.78268, np.float64(1.7090682404)), (0.79268, np.float64(1.7090144007))]
+   my stored a_e 1.7090860999 alpha_e 0.7726826 | quad refit a_e 1.7090861447 (vertex shift 3.45e-04) | deg4 a_e 1.7090861209 alpha_e 0.7728254
+m1_1024 points [(1.23765, np.float64(1.8247917994)), (1.24765, np.float64(1.8248112596)), (1.25765, np.float64(1.824817673)), (1.26765, np.float64(1.8248112604)), (1.27765, np.float64(1.8247922361))]
+   my stored a_e 1.8248176743 alpha_e 1.2576457 | quad refit a_e 1.8248176739 (vertex shift 6.82e-05) | deg4 a_e 1.8248176730 alpha_e 1.2576177
+m1_2048 points [(1.23777, np.float64(1.824751026)), (1.24777, np.float64(1.8247704848)), (1.25777, np.float64(1.8247768977)), (1.26777, np.float64(1.8247704856)), (1.27777, np.float64(1.8247514627))]
+   my stored a_e 1.8247768990 alpha_e 1.2577729 | quad refit a_e 1.8247768986 (vertex shift 6.81e-05) | deg4 a_e 1.8247768978 alpha_e 1.2577449
+ell1024 stored alpha_e 0.772599 | deg6 vertex 0.772742 | zero psi.F_alpha 0.772743 | stored a_e 1.709134736 deg6 1.709134757
+ell_2048 stored alpha_e 0.772683 | deg6 vertex 0.772825 | zero psi.F_alpha 0.772826 | stored a_e 1.709086100 deg6 1.709086121
+m1_1024 stored alpha_e 1.257646 | deg6 vertex 1.257618 | zero psi.F_alpha 1.257618 | stored a_e 1.824817674 deg6 1.824817673
+m1_2048 stored alpha_e 1.257773 | deg6 vertex 1.257745 | zero psi.F_alpha 1.257745 | stored a_e 1.824776899 deg6 1.824776898

@@ -1,0 +1,6 @@
+B=1.0 a=0.5: nonlinear proj on sin x = -0.000e+00, max other comps=2.500e-01 (comp k=2: -2.500e-01); full F_1 with alpha=3.5,nu0=1e-3: -1.012e-03
+B=1.0 a=1.64: nonlinear proj on sin x = -0.000e+00, max other comps=3.200e-01 (comp k=2: 3.200e-01); full F_1 with alpha=3.5,nu0=1e-3: -1.012e-03
+B=50.0 a=0.5: nonlinear proj on sin x = -0.000e+00, max other comps=6.250e+02 (comp k=2: -6.250e+02); full F_1 with alpha=3.5,nu0=1e-3: -3.485e+02
+B=50.0 a=1.64: nonlinear proj on sin x = -0.000e+00, max other comps=8.000e+02 (comp k=2: 8.000e+02); full F_1 with alpha=3.5,nu0=1e-3: -3.485e+02
+B=600.0 a=0.5: nonlinear proj on sin x = -0.000e+00, max other comps=9.000e+04 (comp k=2: -9.000e+04); full F_1 with alpha=3.5,nu0=1e-3: -5.352e+04
+B=600.0 a=1.64: nonlinear proj on sin x = -0.000e+00, max other comps=1.152e+05 (comp k=2: 1.152e+05); full F_1 with alpha=3.5,nu0=1e-3: -5.352e+04

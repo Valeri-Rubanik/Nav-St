@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the preprint, version 2 (concept DOI: all versions)."
-version: "2"
+message: "If you use this work, please cite the preprint, version 3 (concept DOI: all versions)."
+version: "3"
+date-released: 2026-12-09
 title: "Porous-medium viscosity arrests blow-up in the generalized Constantin–Lax–Majda equation: plateaus, cusps and a critical case p=1 (numerical study)"
 type: software
 authors:
@@ -13,6 +14,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24437331
     description: "Zenodo concept DOI (all versions of the preprint)"
+  - type: doi
+    value: 10.5281/zenodo.25022378
+    description: "Zenodo version 3 of the preprint (current)"
   - type: doi
     value: 10.5281/zenodo.24915446
     description: "Zenodo version 2 of the preprint"

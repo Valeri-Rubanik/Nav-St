@@ -1,0 +1,25 @@
+22:44:07 N=2048 first alpha=0.454341 a_fold=1.736247631 ok=True res=4.4e-12 M=222.502 15s
+22:44:46 N=2048 first alpha=0.470341 a_fold=1.741931059 ok=True res=1.6e-11 M=220.984 39s
+22:44:51 N=2048 first alpha=0.700598 a_fold=1.794107682 ok=True res=2.5e-11 M=207.096 5s
+22:44:51 iter 0: c=0.462341 off=0.238257 vtx4/quad=0.802319 h=0.008
+22:44:54 N=2048 first alpha=0.692598 a_fold=1.792945342 ok=True res=5.3e-12 M=207.420 3s
+22:44:57 N=2048 first alpha=0.708598 a_fold=1.795236745 ok=True res=4.1e-12 M=206.779 3s
+22:45:02 N=2048 first alpha=0.976024 a_fold=1.818659026 ok=True res=1.3e-11 M=199.110 5s
+22:45:02 iter 1: c=0.700598 off=0.275426 vtx4/quad=1.002256 h=0.008
+22:45:05 N=2048 first alpha=0.968024 a_fold=1.818267186 ok=True res=7.2e-12 M=199.281 2s
+22:45:08 N=2048 first alpha=0.984024 a_fold=1.819036233 ok=True res=5.2e-12 M=198.941 3s
+22:45:12 N=2048 first alpha=1.186241 a_fold=1.824435026 ok=True res=1.2e-11 M=195.343 4s
+22:45:12 iter 2: c=0.976024 off=0.210217 vtx4/quad=1.190230 h=0.008
+22:45:15 N=2048 first alpha=1.178241 a_fold=1.824352186 ok=True res=7.2e-12 M=195.465 3s
+22:45:18 N=2048 first alpha=1.194241 a_fold=1.824508543 ok=True res=6.4e-12 M=195.221 3s
+22:45:22 N=2048 first alpha=1.253335 a_fold=1.824775648 ok=True res=6.9e-12 M=194.365 4s
+22:45:22 iter 3: c=1.186241 off=0.067094 vtx4/quad=1.251222 h=0.008
+22:45:24 N=2048 first alpha=1.245335 a_fold=1.824766952 ok=True res=7.0e-12 M=194.477 3s
+22:45:27 N=2048 first alpha=1.261335 a_fold=1.824776073 ok=True res=1.1e-11 M=194.254 3s
+22:45:30 N=2048 first alpha=1.257746 a_fold=1.824776898 ok=True res=1.2e-11 M=194.304 3s
+22:45:30 iter 4: c=1.253335 off=0.004411 vtx4/quad=1.257593 h=0.008
+22:45:32 N=2048 first alpha=1.251129 a_fold=1.824774080 ok=True res=8.8e-12 M=194.396 3s
+22:45:35 N=2048 first alpha=1.264363 a_fold=1.824774100 ok=True res=1.1e-11 M=194.212 3s
+22:45:37 N=2048 first alpha=1.257757 a_fold=1.824776898 ok=True res=9.0e-12 M=194.304 2s
+22:45:37 iter 5: c=1.257746 off=0.000011 vtx4/quad=1.257752 h=0.006617209248534943
+22:45:38 {'N': 2048, 'tag': 'first', 'first': True, 'ell': None, 'alpha_e': 1.2577518078641403, 'a_e': 1.824776896914717, 'a_e_cubic': 1.8247768977569807, 'alpha_best': 1.257746, 'a_fold_best': 1.824776897756923, 'n_best': 216.39363871812736, 'b_best': 'edge_best_2048_first.npy', 'npts': 19, 'sig_min': 4.052617908541112e-09, 'sig_ratio': 9.184310519438377e-12, 'psiFal': 3.601938769493047e-07, 'psiFa': 0.3596614798746014, 'A': -0.0002528621780281732, 'B': -0.0037845902613598686, 'C': 660.3912913062791, 'disc': -0.16700230339398991}

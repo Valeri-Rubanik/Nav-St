@@ -1,0 +1,5 @@
+1024 first inf
+1024 first 1e4
+1024 first 1000
+1024 first 400
+1024 first 100

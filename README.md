@@ -2,7 +2,7 @@
 
 Code, small data and the paper for a **numerical study** of the generalized Constantin–Lax–Majda (gCLM, De Gregorio–Okamoto–Sakajo–Wunsch) equation with a regularized porous-medium viscosity.
 
-> Valeri Rubanik, *Porous-medium viscosity arrests blow-up in the generalized Constantin–Lax–Majda equation: plateaus, cusps and a critical case p=1 (numerical study)*. Preprint, Zenodo, concept DOI [10.5281/zenodo.24437331](https://doi.org/10.5281/zenodo.24437331) (all versions). Version 2: [10.5281/zenodo.24915446](https://doi.org/10.5281/zenodo.24915446).
+> Valeri Rubanik, *Porous-medium viscosity arrests blow-up in the generalized Constantin–Lax–Majda equation: plateaus, cusps and a critical case p=1 (numerical study)*. Preprint, Zenodo, concept DOI [10.5281/zenodo.24437331](https://doi.org/10.5281/zenodo.24437331) (all versions). Current version 3 (9 December 2026): [10.5281/zenodo.25022378](https://doi.org/10.5281/zenodo.25022378). Version 2: [10.5281/zenodo.24915446](https://doi.org/10.5281/zenodo.24915446).
 
 The results are numerical and refer to a regularized model; **no proof is claimed**. The paper's own limitations section (§9) applies to everything below.
 
@@ -28,13 +28,14 @@ The phenomena are standard (the cusp has the structure of the porous-medium equa
 ## Repository layout
 
 ```
-paper/    NavSt_paper_full_v2.pdf, .md, refs.bib (assets_v2/), figures used by the .md (assets_v2/)
+paper/    version 3 (current): NavSt_paper_full_v3.pdf, .md, refs_v3.bib; figures assets_v2/ (Figs 1–7, 9, 10) and assets_v3/ (Fig 8)
+          version 2: paper/v2/ (NavSt_paper_full_v2.pdf, .md, assets_v2/ with refs.bib)
 code/     solvers and analysis scripts (Python); code/figures/ = scripts that redraw the figures
-          code/v2_numerics/, code/p1_independent/, code/sigma_stress_p1/, code/stability_p2_control/ = scripts and results of the November–December 2026 checks
+          code/v2_numerics/ (incl. T17/), code/NavSt_neural/ = §7.6 check with a smoothed Hilbert symbol; code/p1_independent/, code/sigma_stress_p1/, code/stability_p2_control/ = scripts and results of the November–December 2026 checks
 data/     small input data the scripts read (audit/ …, a few .npy at top level)
 ```
 
-`paper/NavSt_paper_full_v2.pdf` is version 2 of the preprint, as published on Zenodo (DOI [10.5281/zenodo.24915446](https://doi.org/10.5281/zenodo.24915446); md5 `9bdc4efc53ef8052c25483c9d649a5a8`). Version 3 is not included here.
+`paper/NavSt_paper_full_v3.pdf` is version 3 of the preprint (current), as published on Zenodo on 9 December 2026 (DOI [10.5281/zenodo.25022378](https://doi.org/10.5281/zenodo.25022378); md5 `87e913688a09b70eaaf70fbed7dc0b55`). `paper/v2/NavSt_paper_full_v2.pdf` is version 2 (DOI [10.5281/zenodo.24915446](https://doi.org/10.5281/zenodo.24915446); md5 `9bdc4efc53ef8052c25483c9d649a5a8`).
 
 ## Setup
 
@@ -81,11 +82,25 @@ Figures (all from `data/`; each reproduces the corresponding file in `paper/asse
 | 5 | `python ../code/figures/r6_an.py` | `audit/r6_beta.png` |
 | 6 | `python ../code/figures/r5_an.py` | `audit/r5_bfy.png` |
 | 7 | `python ../code/r3cl_ainf.py` | `audit/r3cl_alphaM.png` |
-| 8 | `python ../code/figures/fig8_bifdiag_v2.py` | `audit/r12_bifdiag_final_v3_en.png` (also writes a PDF) |
+| 8 (version 3) | `python ../code/figures/fig8_bifdiag_layout.py` | `r12_bifdiag_final_v3_en_layout.png` (= `paper/assets_v3/`)
+| 8 (version 2) | `python ../code/figures/fig8_bifdiag_v2.py` | `audit/r12_bifdiag_final_v3_en.png` (also writes a PDF) |
 | 9 | `python ../code/figures/r11_an.py` | `audit/r11_branches.png` |
 | 10 | `python ../code/figures/r10_an.py` | `audit/r10_phase.png` |
 
-`code/figures/fig8_bifdiag_layout.py` is a later layout variant of the Fig. 8 script (only positions of three annotations and the inset differ); it is not the version-2 figure and is kept for reference only.
+`code/figures/fig8_bifdiag_layout.py` is the version-3 Fig. 8 script (paper §7.6: only the positions of three labels and of the inset were changed, no data changes).
+
+### Version 3, §7.6: smoothed Hilbert symbol
+
+The remark in §7.6 of version 3 replaces the Fourier symbol $-i\,\mathrm{sign}(k)$ of $H$ by $-i\,\mathrm{sign}(k)\,e^{-(k\ell)^2}$ and follows the fold at $a=0.5$ and the edge $a_e$ along this homotopy. Two independent implementations are included, with paths relative to the script file (content otherwise unchanged):
+
+| Folder | Scripts | What |
+|---|---|---|
+| `code/NavSt_neural/kernel/` | `kmodel.py`, `run_fold.py`, `run_edge.py`, `run_edge2.py`, `edge_ck.py`, `first_fold.py`, `sanity0.py`, … and stored results | Fold $\alpha^*(0.5)$ and edge $a_e$ for the Gaussian kernel $\ell$ and the first-mode limit |
+| `code/NavSt_neural/sat/` | `satmodel.py`, `seed.py`, `sat_fold.py`, `sat_scan.py`, `sat_dyn.py`, `test_sat.py`, … and stored results | Saturation of the stretching term $u_x\omega\to u_x S\tanh(\omega/S)$ |
+| `code/NavSt_neural/` (top) | `sanity_kernel.py`, `kernel_replacement.md`, `saturation.md`, `neural_fields_scan.md` | Checks and notes of these calculations |
+| `code/v2_numerics/T17/` | `t17lib.py`, `fold_hom.py`, `edge_hom.py` and stored results | Second implementation of the same homotopy (fold and edge) |
+
+Start profiles: `data/audit/r3ca_fold_*`, `data/audit/r9_b_repro_fold_a0.5_N*_fold.npy`, `code/v2_numerics/b_ed_c03_2048_*.npy`. The neural-fields literature scan in `neural_fields_scan.md` is not part of the paper.
 
 ## What is not here
 
