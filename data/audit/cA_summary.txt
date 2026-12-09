@@ -1,0 +1,75 @@
+=== TASK A: sigma->0, alpha=0.25, a=0.25/0.5/0.75/0.9 ===
+a=0.5 sigma=0.03 N=2048 PAD=8 T=12 P=57.5350 maxWx=800.7 width=0.07185 x_max=2.3758 tail=1.3e-08 tset=None late_spread=0.0e+00 wall=None
+a=0.5 sigma=0.015 N=4096 PAD=4 T=12 P=58.0222 maxWx=1285.6 width=0.04513 x_max=2.3779 tail=9.1e-12 tset=None late_spread=0.0e+00 wall=None
+a=0.5 sigma=0.0075 N=8192 PAD=4 T=12 P=58.2424 maxWx=2051.7 width=0.02839 x_max=2.3789 tail=2.8e-14 tset=None late_spread=0.0e+00 wall=None
+a=0.5 sigma=0.00375 N=16384 PAD=4 T=12 P=58.3457 maxWx=3264.9 width=0.01787 x_max=2.3793 tail=1.3e-15 tset=None late_spread=0.0e+00 wall=None
+a=0.5: lin2=58.4490 quad3=58.4444 quad4=58.4457 pow3=58.4369 (q=1.093); raw bracket [58.4369,58.4490]
+     calibrated with a=0.5 offsets (lin2,quad3,pow3): [58.4442 58.4442 58.4442] -> P0=58.4442 ± 0.0040  hat_c0=0.58444
+     maxWx ~ sigma^-0.6757; local r=[0.6831 0.6743 0.6702]; cusp local exponents at smallest sigma (s=.01-.02-.04-.08): [0.365 0.338 0.324]
+a=0.25 sigma=0.03 N=2048 PAD=8 T=12 P=43.5440 maxWx=651.9 width=0.06679 x_max=2.5204 tail=2.7e-14 tset=3.83 late_spread=8.5e-14 wall=364.8
+a=0.25 sigma=0.015 N=2048 PAD=16 T=12 P=44.0273 maxWx=1047.1 width=0.04205 x_max=2.5216 tail=7.4e-09 tset=3.79 late_spread=1.1e-13 wall=725.7
+a=0.25 sigma=0.0075 N=4096 PAD=8 T=12 P=44.2478 maxWx=1671.6 width=0.02647 x_max=2.5222 tail=2.8e-09 tset=3.77 late_spread=2.0e-11 wall=776.7
+a=0.25 sigma=0.00375 N=8192 PAD=8 T=12 P=44.3516 maxWx=2660.4 width=0.01667 x_max=2.5224 tail=1.1e-09 tset=3.76 late_spread=2.7e-11 wall=1583.9
+a=0.25: lin2=44.4554 quad3=44.4512 quad4=44.4527 pow3=44.4440 (q=1.087); raw bracket [44.4440,44.4554]
+     calibrated with a=0.5 offsets (lin2,quad3,pow3): [44.4507 44.451  44.4513] -> P0=44.4510 ± 0.0040  hat_c0=0.44451
+     maxWx ~ sigma^-0.6761; local r=[0.6837 0.6748 0.6704]; cusp local exponents at smallest sigma (s=.01-.02-.04-.08): [0.363 0.336 0.32 ]
+a=0.75 sigma=0.03 N=2048 PAD=8 T=12 P=64.1678 maxWx=852.7 width=0.07525 x_max=2.2726 tail=9.9e-13 tset=5.28 late_spread=1.1e-13 wall=374.9
+a=0.75 sigma=0.015 N=2048 PAD=16 T=12 P=64.7145 maxWx=1371.7 width=0.04718 x_max=2.2752 tail=3.9e-08 tset=5.28 late_spread=5.7e-14 wall=716.8
+a=0.75 sigma=0.0075 N=4096 PAD=8 T=12 P=64.9584 maxWx=2190.9 width=0.02965 x_max=2.2763 tail=3.7e-08 tset=5.28 late_spread=5.2e-11 wall=809.1
+a=0.75 sigma=0.00375 N=8192 PAD=8 T=12 P=65.0716 maxWx=3487.6 width=0.01866 x_max=2.2769 tail=1.4e-08 tset=5.28 late_spread=6.1e-11 wall=1596.4
+a=0.75: lin2=65.1848 quad3=65.1790 quad4=65.1808 pow3=65.1698 (q=1.107); raw bracket [65.1698,65.1848]
+     calibrated with a=0.5 offsets (lin2,quad3,pow3): [65.1801 65.1788 65.1771] -> P0=65.1787 ± 0.0043  hat_c0=0.65179
+     maxWx ~ sigma^-0.6772; local r=[0.6858 0.6755 0.6707]; cusp local exponents at smallest sigma (s=.01-.02-.04-.08): [0.364 0.339 0.326]
+a=0.9 sigma=0.03 N=2048 PAD=8 T=18 P=66.1289 maxWx=858.7 width=0.07701 x_max=2.2182 tail=6.0e-14 tset=10.99 late_spread=1.1e-13 wall=537.8
+a=0.9 sigma=0.015 N=2048 PAD=16 T=18 P=66.7262 maxWx=1383.7 width=0.04822 x_max=2.2212 tail=7.4e-09 tset=10.99 late_spread=1.1e-13 wall=1067.3
+a=0.9 sigma=0.0075 N=4096 PAD=8 T=18 P=66.9896 maxWx=2211.6 width=0.03029 x_max=2.2224 tail=1.3e-08 tset=10.99 late_spread=7.1e-11 wall=1182.2
+a=0.9 sigma=0.00375 N=8192 PAD=8 T=18 P=67.1111 maxWx=3521.7 width=0.01906 x_max=2.2230 tail=1.6e-08 tset=10.99 late_spread=7.2e-11 wall=2352.8
+a=0.9: lin2=67.2325 quad3=67.2257 quad4=67.2276 pow3=67.2150 (q=1.117); raw bracket [67.2150,67.2325]
+     calibrated with a=0.5 offsets (lin2,quad3,pow3): [67.2278 67.2255 67.2223] -> P0=67.2252 ± 0.0048  hat_c0=0.67225
+     maxWx ~ sigma^-0.6785; local r=[0.6883 0.6766 0.6712]; cusp local exponents at smallest sigma (s=.01-.02-.04-.08): [0.364 0.339 0.327]
+
+=== TASK B1: small a, sigma=0.03 N=2048 PAD=4 ===
+a=0.05 alpha=0.5 T=35: P=14.2453 max|w|=28.490 x_max=2.809 support_edge(|W|>1e-3max)=1.721 tset=28.76 late_spread(w)=8.8e-06 last3=(28.49035, 28.4904)
+a=0.05 alpha=0.25 T=35: P=14.0994 max|w|=56.397 x_max=2.806 support_edge(|W|>1e-3max)=1.614 tset=21.78 late_spread(w)=6.6e-09 last3=(56.39729, 56.39729)
+a=0.05 alpha=0.1 T=35: P=14.1947 max|w|=141.947 x_max=2.805 support_edge(|W|>1e-3max)=1.549 tset=12.59 late_spread(w)=2.6e-12 last3=(141.9472, 141.9472)
+a=0.05 alpha=0.05 T=35: P=14.1985 max|w|=283.969 x_max=2.805 support_edge(|W|>1e-3max)=1.534 tset=8.71 late_spread(w)=5.3e-11 last3=(283.96908, 283.96908)
+   a=0.05: P spread (max-min)/mean over alpha = 1.03%
+a=0.1 alpha=0.5 T=35: P=25.3782 max|w|=50.756 x_max=2.687 support_edge(|W|>1e-3max)=0.942 tset=10.73 late_spread(w)=3.6e-14 last3=(50.75636, 50.75636)
+a=0.1 alpha=0.25 T=35: P=25.3282 max|w|=101.313 x_max=2.687 support_edge(|W|>1e-3max)=0.890 tset=7.66 late_spread(w)=5.7e-14 last3=(101.31261, 101.31261)
+a=0.1 alpha=0.1 T=35: P=25.3167 max|w|=253.167 x_max=2.687 support_edge(|W|>1e-3max)=0.862 tset=5.31 late_spread(w)=1.1e-13 last3=(253.16705, 253.16705)
+a=0.1 alpha=0.05 T=35: P=25.3163 max|w|=506.327 x_max=2.687 support_edge(|W|>1e-3max)=0.856 tset=4.28 late_spread(w)=4.0e-13 last3=(506.32674, 506.32674)
+   a=0.1: P spread (max-min)/mean over alpha = 0.24%
+a=0.15 alpha=0.25 T=20: P=33.0723 max|w|=132.289 x_max=2.615 support_edge(|W|>1e-3max)=0.506 tset=5.21 late_spread(w)=5.7e-14 last3=(132.28897, 132.28897)
+a=0.15 alpha=0.1 T=20: P=33.0643 max|w|=330.643 x_max=2.615 support_edge(|W|>1e-3max)=0.494 tset=3.98 late_spread(w)=1.1e-13 last3=(330.64284, 330.64284)
+   a=0.15: P spread (max-min)/mean over alpha = 0.02%
+a=0.2 alpha=0.25 T=20: P=38.9155 max|w|=155.662 x_max=2.563 support_edge(|W|>1e-3max)=0.295 tset=4.28 late_spread(w)=1.1e-13 last3=(155.66198, 155.66198)
+a=0.2 alpha=0.1 T=20: P=38.9107 max|w|=389.107 x_max=2.563 support_edge(|W|>1e-3max)=0.285 tset=3.48 late_spread(w)=2.3e-13 last3=(389.10705, 389.10705)
+   a=0.2: P spread (max-min)/mean over alpha = 0.01%
+a=0.05 alpha=0.25 N=4096 check: P=14.0987 (N=2048: 14.099376623810024)
+a=0.05 alpha=0.25 restarted from the alpha=0.1 final profile (x0.4): w_end=56.39729 late=(56.39729,56.39729) vs sin-IC w_end=56.39729 -> same attractor
+small-a local exponent dlnP/dlna (alpha=0.1): {np.float64(0.075): np.float64(0.835), np.float64(0.125): np.float64(0.658), np.float64(0.175): np.float64(0.566)}  P/a: [283.9 253.2 220.4 194.6]
+
+=== TASK B2: P(a), alpha=0.25, sigma=0.03, N=2048, PAD=4 ===
+a=0.05 T=35: P=14.0994 hat_c=0.140994 x_max=2.8058 maxWx=260.5 tset=21.78 late_spread=6.6e-09
+a=0.1 T=35: P=25.3282 hat_c=0.253282 x_max=2.6872 maxWx=421.9 tset=7.66 late_spread=5.7e-14
+a=0.15 T=20: P=33.0723 hat_c=0.330723 x_max=2.6152 maxWx=524.0 tset=5.21 late_spread=5.7e-14
+a=0.2 T=20: P=38.9155 hat_c=0.389155 x_max=2.5625 maxWx=596.8 tset=4.28 late_spread=1.1e-13
+a=0.25 T=12: P=43.5443 hat_c=0.435443 x_max=2.5204 maxWx=652.0 tset=3.83 late_spread=1.1e-13
+a=0.5 T=12: P=57.5353 hat_c=0.575353 x_max=2.3758 maxWx=800.8 tset=3.6 late_spread=2.9e-12
+a=0.60 T=12: P=60.7870 hat_c=0.607870 x_max=2.3319 maxWx=829.2 tset=3.96 late_spread=1.1e-13
+a=0.65 T=12: P=62.0929 hat_c=0.620929 x_max=2.3114 maxWx=839.3 tset=4.26 late_spread=1.1e-13
+a=0.67 T=12: P=62.5628 hat_c=0.625628 x_max=2.3034 maxWx=842.7 tset=4.41 late_spread=5.7e-14
+a=0.68 T=12: P=62.7870 hat_c=0.627870 x_max=2.2995 maxWx=844.3 tset=4.49 late_spread=8.5e-14
+a=0.69 T=12: P=63.0043 hat_c=0.630043 x_max=2.2956 maxWx=845.7 tset=4.58 late_spread=8.5e-14
+a=0.70 T=12: P=63.2148 hat_c=0.632148 x_max=2.2917 maxWx=847.1 tset=4.68 late_spread=8.5e-14
+a=0.71 T=12: P=63.4185 hat_c=0.634185 x_max=2.2878 maxWx=848.4 tset=4.78 late_spread=5.7e-14
+a=0.73 T=12: P=63.8062 hat_c=0.638062 x_max=2.2802 maxWx=850.8 tset=5.01 late_spread=1.7e-12
+a=0.75 T=18: P=64.1682 hat_c=0.641682 x_max=2.2726 maxWx=852.8 tset=5.28 late_spread=1.7e-13
+a=0.9 T=30: P=66.1293 hat_c=0.661293 x_max=2.2182 maxWx=858.8 tset=10.99 late_spread=1.1e-13
+dP/da (np.gradient, nonuniform): {np.float64(0.05): np.float64(224.576), np.float64(0.1): np.float64(189.729), np.float64(0.15): np.float64(135.874), np.float64(0.2): np.float64(104.72), np.float64(0.25): np.float64(86.474), np.float64(0.5): np.float64(39.216), np.float64(0.6): np.float64(28.251), np.float64(0.65): np.float64(24.244), np.float64(0.67): np.float64(22.782), np.float64(0.68): np.float64(22.078), np.float64(0.69): np.float64(21.388), np.float64(0.7): np.float64(20.709), np.float64(0.71): np.float64(20.043), np.float64(0.73): np.float64(18.742), np.float64(0.75): np.float64(17.509), np.float64(0.9): np.float64(13.074)}
+forward differences at midpoints: {np.float64(0.075): np.float64(224.576), np.float64(0.125): np.float64(154.883), np.float64(0.175): np.float64(116.864), np.float64(0.225): np.float64(92.576), np.float64(0.375): np.float64(55.964), np.float64(0.55): np.float64(32.516), np.float64(0.625): np.float64(26.119), np.float64(0.66): np.float64(23.494), np.float64(0.675): np.float64(22.425), np.float64(0.685): np.float64(21.73), np.float64(0.695): np.float64(21.045), np.float64(0.705): np.float64(20.373), np.float64(0.72): np.float64(19.385), np.float64(0.74): np.float64(18.1), np.float64(0.825): np.float64(13.074)}
+poly deg 2 fit on a in [0.6,0.75]: residuals {np.float64(0.6): np.float64(-0.00118), np.float64(0.65): np.float64(0.00276), np.float64(0.67): np.float64(0.00112), np.float64(0.68): np.float64(0.00017), np.float64(0.69): np.float64(-0.0007), np.float64(0.7): np.float64(-0.00137), np.float64(0.71): np.float64(-0.00173), np.float64(0.73): np.float64(-0.00109), np.float64(0.75): np.float64(0.00201)}
+poly deg 3 fit on a in [0.6,0.75]: residuals {np.float64(0.6): np.float64(-1e-05), np.float64(0.65): np.float64(8e-05), np.float64(0.67): np.float64(-3e-05), np.float64(0.68): np.float64(-5e-05), np.float64(0.69): np.float64(-4e-05), np.float64(0.7): np.float64(-1e-05), np.float64(0.71): np.float64(3e-05), np.float64(0.73): np.float64(9e-05), np.float64(0.75): np.float64(-4e-05)}
+poly deg 4 fit on a in [0.6,0.75]: residuals {np.float64(0.6): np.float64(-0.0), np.float64(0.65): np.float64(0.0), np.float64(0.67): np.float64(-0.0), np.float64(0.68): np.float64(-0.0), np.float64(0.69): np.float64(0.0), np.float64(0.7): np.float64(0.0), np.float64(0.71): np.float64(0.0), np.float64(0.73): np.float64(-0.0), np.float64(0.75): np.float64(0.0)}
+second derivative estimates: {np.float64(0.1): np.float64(-1393.86), np.float64(0.15): np.float64(-760.36), np.float64(0.2): np.float64(-485.77), np.float64(0.25): np.float64(-244.08), np.float64(0.5): np.float64(-133.99), np.float64(0.6): np.float64(-85.3), np.float64(0.65): np.float64(-74.98), np.float64(0.67): np.float64(-71.25), np.float64(0.68): np.float64(-69.59), np.float64(0.69): np.float64(-68.41), np.float64(0.7): np.float64(-67.29), np.float64(0.71): np.float64(-65.87), np.float64(0.73): np.float64(-64.21), np.float64(0.75): np.float64(-59.14)}
+N check a=0.69: N=2048 P=63.00432, N=4096 P=63.00395, diff=-3.75e-04

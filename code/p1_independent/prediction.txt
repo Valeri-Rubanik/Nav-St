@@ -1,0 +1,30 @@
+p1_independent / item 3.1 predictions (fixed 2026-11-26 13:56 EET BEFORE any calculation).
+Task: p=1, sigma=0.03, a=0.5 (crit=10, nu0=1e-3, delta=2): fold alpha* on the FD4 scheme (r3alt_core.Alt, p class parameter), compare alpha*/crit with pseudospectral 0.3546970682.
+CHECKED BEFOREHAND: no FD4 (r3alt/r3interp) fold or p=1 data exists (grep over r3alt*/r3interp* and audit/*). r3alt covered p=2 only (c(0.5;0.03)).
+KNOWN BEFOREHAND (non-blind):
+ - main code (r6): alpha* = 3.5470268842 / 3.5469847291 / 3.5469741936 at N=1024/2048/4096, PAD=4 (NM=4096/8192/16384); ratio 4.0012 -> error O(NM^-2) (kink of |w| at nodes); Richardson 3.5469706817.
+ - r3alt p=2: FD4 c_grid converges with order 2.0 (same |w| kink), and FD4(N) - main(N,PAD=1) ~ h^4 (ratio 16). Fold M*=569, L=M/max|w_x|=0.127 (wider than p=2 plateau L=0.072).
+ Non-blind: order-2 expectation and size of corrections are taken from these.
+Q1 fold found and converged (dalpha/dn=0, residual small) on all grids N=1024..8192: 90%.
+Q2 observed order of alpha*(N) differences (FD4): 2.0+-0.2: 70%; ~4: 15%; other/irregular: 15%.
+Q3 alpha*(N) decreases monotonically with N (approach from above, like main code): 65%.
+Q4 FD4 alpha*(N) within 1e-6 (absolute, alpha*) of main code at NM=N (main values above, NM=4096,8192,16384) for N>=4096: 55%.
+Q5 Richardson FD4 alpha*/crit agrees with 0.3546970682 within 1e-5: 85%; within 1e-6: 60%; within 1e-7: 30%.
+Q6 sanity p=2 (alpha=0.025): my Newton on Alt reproduces r3alt c_grid(N=2048)=0.575419355 within 1e-9: 85%.
+
+==== item 3.2 predictions (fixed 2026-11-26 15:45 EET BEFORE any FD4 calculation at a=1.64) ====
+Task: p=1, sigma=0.03, a=1.64: does the isolated loop with alpha_min (alpha-fold) = 0.0567428 (pseudospectral, PS) exist on FD4 (fd4_fold.FD / r3alt_core.Alt)?
+CHECKED BEFOREHAND: no FD4 data at a=1.64 anywhere (audit/, sigma_stress_p1/, p1_independent/). Known PS data (non-blind):
+ - audit/r13_amin_a1.64.json: alpha_min = 0.0567227693 / 0.0567377775 / 0.0567415133 at N=1024/2048/4096 (r10_br, PAD=4 -> NM=4N), M=83.19/83.156/83.152; ratio 4.017 (order 2); Richardson 0.0567427586.
+ - r13 arc (N=1024): loop from M~9 (alpha->inf) to n-turn alpha=0.75373 (M=131) to alpha_min (M~83-85) back to M~9.2; profile audit/r11_b_r13arc1.64_a1.64_N1024_fold1.npy.
+ - sigma_stress_p1 (my earlier job): loop at a=1.64 exists at sigma=0.03 (control), disappears at sigma<=0.015.
+ - 3.1 (a=0.5): FD4 fold converged with order 2.00 and FD4(N) - main(NM=N) ~ h^4; agreement with PS 7e-10.
+ - 3.3 lesson: at M~76 (a=1.7) N<=2048 PS was under-resolved and produced spurious folds.
+ Non-blind: expected order 2 and the FD4(N)~PS(NM=N) correspondence come from 3.1 / r13.
+Q1 an alpha-fold (minimum of alpha(n)) exists on FD4 at a=1.64 near M~83 at all N=1024..8192: 90%.
+Q2 observed order of FD4 alpha_min(N) differences: 2.0+-0.3: 70%; ~4: 10%; irregular/other: 20%.
+Q3 FD4 alpha_min(N) increases monotonically with N (approach from below, like PS): 70%.
+Q4 FD4(N) within 1e-6 of PS at NM=N (PS N=1024 <-> FD4 N=4096; PS N=2048 <-> FD4 N=8192): 55%.
+Q5 FD4 Richardson agrees with 0.0567428 within 1e-5: 85%; within 1e-6: 55%; within 1e-7: 25%.
+Q6 the fold is not a spurious under-resolution fold (same fold at every N, smooth alpha(n) on both sides, M and alpha differences shrinking with order ~2): 90%.
+Q7 (optional, may stay open) the n-turn at alpha~0.754 (M~131) also exists on FD4, i.e. the branch turns back (loop, not a branch to M->inf): 85%.

@@ -1,0 +1,28 @@
+stability_p2_control predictions (fixed 2026-11-26 14:06 EET BEFORE the production runs; only a 0.02-time-unit smoke test of the script was run: residual 9.5e-10 -> 2.9e-9, d_rms 2e-14 — seen before writing this, non-blind for U1a).
+Setup = §6.2 tests: r3n5_run.py logic (copied to run_ctrl.py), stepper r3n5_stepper (IMEX ARS(4,4,3), h=min(1e-3, CW/max|w|)), N=2048, PAD=4, fixed point audit/r3n3_sol_N2048_pad4.npy
+(p=2, a=0.5, alpha=0.025, sigma=0.03, M*=2301.39369). Residual = max|RHS_total|/M* (RHS = explicit F + implicit -C*num*k^2 part, masked).
+KNOWN BEFOREHAND: r3n5_summary: Newton residual 3.9e-10; unperturbed drift ~1e-10 over t=0.5 (extrapolated 4e-9 at T=20, never run). C eps=0.1 CW=0.05 T=60: dsh_rms 1.76e-7, s=-0.0069;
+ C eps=1e-3: dsh 6.5e-9 at T=60. D eps=1e-2 CW=0.025 T=15: dsh 8.2e-7. Shift mode lambda(2048,PAD4) = -0.1117 (tau ~ 9).
+ITEM 1 (unperturbed, T=20):
+ U1a residual stays <=1e-8 for all t (CW=0.05): 70%; (CW=0.005): 75%.
+ U1b relative drift of max|w| < 1e-8 at T=20: CW=0.05 80%; CW=0.005 80%.
+ U1c zero position |dx0| < 1e-8 (x units) at T=20: 70% both.
+ U1d drift is bounded/saturating (not growing ~t): 60%.
+ U1e final states of the two CW runs agree to <1e-10 relative (max|w|): 60%.
+ITEM 2 (eps=0.1, CW=0.005, T=5):
+ C: shift-aligned distance dsh_rms(T=5) <= 1e-6: 50%; plain distance d_rms dominated by shift (d_rms/dsh_rms > 10 at T=5): 80%.
+ D: dsh_rms(T=5) <= 1e-6: 30%; <= 1e-5: 70%.
+ Any genuine non-return (dsh growing or stuck > 1e-4): 5%.
+
+==== T-7 B: unperturbed CW=0.05 extended to T=60 (fixed 2026-11-26 16:20 EET BEFORE the extension run) ====
+NON-BLIND: the T<=20 history (hist_C_eps0_N2048_CW0.05_unpert.npz) is known: s = 2.4e-11 (t=1), 4.2e-10 (5), 1.38e-9 (10), 2.65e-9 (15), 4.12e-9 (20);
+ local exponent d ln s/d ln t = 1.73 (5-10), 1.58 (10-20), i.e. slowly decreasing; residual 2.9e-8 at T=20; max|w|/M-1 = -2.6e-10 at T=20, growing ~t^1.7.
+ Shift-mode eigenvalue lambda(2048)=-C/N^2=-0.1117 (r3n3) known: linear relaxation time 9; a constant forcing would give s=A(1-exp(-0.11 t)), ~89% saturated by t=20 — already not seen.
+Method: restart from oh_end of the T=20 run (new script run_ctrl2.py, run_ctrl.py untouched), tag _unpert_T60; IMEX one-step method -> restart exact up to the last truncated step.
+B1 s(t) keeps growing to T=60 without saturation (s(60)/s(20) > 2): 70%; saturates (s(60)/s(20) < 1.3): 15%.
+B2 s(60) in [1e-8, 3e-8]: 55%; < 1e-8: 30%; > 3e-8: 15%.
+B3 power fit s~t^q on t in [5,60]: q in [1.2,1.7]: 60%.
+B4 exponential-saturation fit A(1-e^{-k t}) gives k compatible with 0.1117 (within 30%): 10%.
+B5 residual stays < 1e-7 to T=60: 75%; max|w| drift |max/M-1| < 1e-8 at T=60: 85%.
+B6 (if no saturation, N=1024 short check) s has the same sign at N=1024 and magnitude within x10 of N=2048 at equal t: 50% (no real basis — [?]).
+A (CW=0.005 run, pid 294879, T=20): A1 residual <= 1e-8 for all t: 20% (CW=0.05 failed at t~2, same physics); A2 s(20) within 2% of CW=0.05 value 4.12e-9: 80%; A3 max|w| drift < 1e-8: 90%.

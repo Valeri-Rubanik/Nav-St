@@ -1,0 +1,8 @@
+3.3 predictions (fixed 2026-11-26 15:17 EET BEFORE new computations; only existing arc JSONs audit/r11_branch_r14arc1.7{,N2,N4}.json were inspected).
+Quantity (§7, r14_summary): alpha at the "middle" of the a=1.7 loop near M~76: 0.187 (N=1024, labelled alpha-max) / 0.284 (N=2048, alpha-max) / 0.187 (N=4096, n-turn). p=1, sigma=0.03.
+SEEN BEFOREHAND (non-blind): in the N=2048 arc, step 33->34 jumps alpha 0.065 -> 0.240 at M~74.5; after alpha=0.2844 (M 71.87) the arc retraces the same points backwards;
+ the N=4096 arc passes alpha=0.284 at M=71.9 monotonically (no turn) and turns in n at alpha=0.18725 (M 76.0). No profiles of the middle point were saved (only folds).
+Q1 spectrum tail |b_k|/max|b| over the last 10% of modes < 1e-10 at N=1024, 2048, 4096 (resolved): 80%.
+Q2 0.284 is a continuation artefact (branch hop + arc reversal), not under-resolution: 80%.
+Q3 the n-turn alpha (max of n along the branch near M~76) agrees across N=1024/2048/4096 within 1e-3: 80%; within 1e-5: 45%.
+Q4 two distinct converged solutions at the same M (~74.5) on one grid (N=2048) with alpha ~0.065 and ~0.24: 85%.

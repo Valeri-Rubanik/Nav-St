@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint, version 2 (concept DOI: all versions)."
+version: "2"
+title: "Porous-medium viscosity arrests blow-up in the generalized Constantin–Lax–Majda equation: plateaus, cusps and a critical case p=1 (numerical study)"
+type: software
+authors:
+  - family-names: Rubanik
+    given-names: Valeri
+    orcid: "https://orcid.org/0009-0002-7797-8683"
+    affiliation: "Independent researcher"
+doi: 10.5281/zenodo.24437331
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24437331
+    description: "Zenodo concept DOI (all versions of the preprint)"
+  - type: doi
+    value: 10.5281/zenodo.24915446
+    description: "Zenodo version 2 of the preprint"
+repository-code: "https://github.com/Valeri-Rubanik/Nav-St"
+license: MIT
+keywords:
+  - generalized Constantin–Lax–Majda equation
+  - De Gregorio model
+  - nonlinear viscosity
+  - porous medium
+  - blow-up
+  - bifurcation
+  - numerical study

@@ -1,0 +1,29 @@
+sigma_stress_p1 predictions (fixed 2026-11-26 12:50 EET BEFORE any sigma!=0.03 calculation; only the sigma=0.03 validation run validate.py was started, its result not yet read).
+p=1, crit=10, nu0=1e-3, delta=2, PAD=4. Targets: sigma=0.015 and 0.0075. Method: sigma-param copy of r10_br (sbr.py, only change: sigma argument), fold = secant on dalpha/dn,
+continuation in sigma (0.03 -> 0.0212 -> 0.015 -> 0.0106 -> 0.0075) from sigma=0.03 fold profiles in audit/. N rule from r6: sigma/dx>=~10 (0.015: N=4096, 0.0075: N=8192); convergence check with second N.
+
+CHECKED BEFOREHAND (existing data):
+ - No stationary data at sigma!=0.03 exists for a=0.06, 0.15-0.2, or a~1.64 (searched audit/, r3-r14 summaries). Only sigma data: r6 (a=0.5, p=1),
+   r3p15_sigma (p=1.5), cA_* time marches at sigma=0.015/0.0075 for a=0.25/0.75/0.9 (not these parameters).
+KNOWN BEFOREHAND (non-blind):
+ - r6, a=0.5: alpha* 3.54698 (0.03) / 3.59043 (0.015) / 3.61199 (0.0075) / 3.62271 (0.00375); M* 569 / 791 / 1091 / 1498 (~ sigma^-0.47); monotonic, smooth, nondegenerate SN all sigma.
+ - r11 sigma=0.03, a=0.06: alpha_L=0.88933 (M 52), alpha_U=0.90331 (M 157), alpha*=0.90222 (M 12424); cusps a_c1=0.0772+-0.0001, a_c2=0.0433+-0.0005.
+ - r10/r11 sigma=0.03, N=1024 only: window alpha_inf-alpha* = 7.14e-7 (a=0.15), 6.38e-7 (0.175), 2.11e-6 (0.20); min 6.4e-7 at a~0.17+-0.01. Window N-convergence at 0.03 NOT checked before.
+ - r14 sigma=0.03: a_e=1.63785+-0.00002 (N extrapolation), alpha_e=0.7758, vertical tangent alpha*=alpha_e+2.62 sqrt(a_e-a); M*~180 near edge. Loop at a=1.64 closes (both ends M~9), alpha_min(1.64)=0.05674.
+ Non-blind part: the direction of alpha* shift is known from a=0.5 (rises with sigma decreasing); predictions below on alpha shifts are therefore partly informed.
+
+P1 edge a_e:
+ P1a a_e shift |a_e(0.0075)-a_e(0.03)| < 0.01: 70%; < 0.001: 30%.
+ P1b direction: a_e increases as sigma decreases: 55%; decreases: 45%.
+ P1c vertical-tangent (sqrt) edge character persists at both sigma: 75%.
+ P1d isolated loop at a=1.64 still exists at sigma=0.0075 (i.e. a_e(sigma)<1.64 and lower branch closes): 65%.
+P2 a=0.06:
+ P2a three folds persist at sigma=0.015: 85%; at 0.0075: 75%.
+ P2b two stable branches persist where three folds persist: 90% (conditional).
+ P2c fold alphas rise with sigma decreasing, by 0.5-5% at 0.0075: 60%.
+P3 window at a=0.15/0.17/0.20:
+ P3a interior minimum persists (w(0.17) < w(0.15) and w(0.17) < w(0.20)) at sigma=0.0075: 45%; minimum shifts to a<=0.15 (w increasing over the three): 35%;
+     to a>=0.2 or no clear pattern: 20%. (Fragile: at 0.03 w(0.15)/w(0.175) is only 1.12.)
+ P3b window stays O(1e-6) (between 1e-7 and 1e-5) at all three a and both sigma: 75%.
+ P3c alpha* at a=0.15-0.20 rises by 1-4% at sigma=0.0075: 65%.
+P4 numerics: some item turns out too expensive and stays open (most likely loop at 1.64 at high N, or alpha_inf fit at large M*): 60%.

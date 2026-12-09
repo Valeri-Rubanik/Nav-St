@@ -1,0 +1,49 @@
+v2_numerics predictions — written 2026-12-02 ~18:20 EET (Europe/Tallinn), BEFORE any new run in this folder.
+Model: p=1, sigma=0.03 (task 1) / 0.0075 (task 2), crit=10, nu0=1e-3, delta=2, PAD=4; solver = sigma_stress_p1/sbr.py (Br, LinModel analytic Jacobian), same as r14/p1_independent/sigma_stress_p1.
+
+CHECKED BEFOREHAND (audit/ and earlier folders):
+ - audit/r14_summary_ru.txt + r14_arc1.7N4.log: a=1.7, N=4096 arc, unrefined n-turns 0.09122367 (M 72.6) and 0.44454977 (M 88.6); N=1024: 0.08807 / 0.4432.
+ - p1_independent/nturn_lower_N{4096,8192}.json: fixed-alpha Newton on grid step 0.002 (+-0.006), n(alpha) fits: quad 0.092648 / cubic 0.092467 (4096),
+   0.092646 / 0.092465 (8192) -> "0.0925+-0.0002 [S]". N=4096 vs 8192 differ by ~2e-6 in fitted alpha. Raw n minimum lies between alpha 0.09128 and 0.09328.
+ - p1_independent/loop_arc_N4096 (+1 direction) stops at alpha=0.35784 (M 88.19), i.e. before the upper turn; no refined value of 0.4445 exists anywhere.
+ - sigma_stress_p1/se_s0075N4096: last converged fold a=1.78570312 (alpha*=0.28764, M=319.4), sqrt fit a_e=1.785737, alpha_e=0.27850, c=1.730, rms 8e-4 (8 pts).
+   se_s0075N8192_partial: alpha*(8192)-alpha*(4096) ~ -9e-5 at a=1.70-1.71.
+ - sigma=0.03 analogue (r14): a_e(N) decreases with N, ~1st order; one N=1024 "alpha~0" point was a foreign-branch artefact.
+ NON-BLIND: all of the above is known, so the point estimates below are informed, not blind.
+
+METHOD (new): task 1 — at fixed alpha solve F=0 by Newton, compute exact dn/dalpha = b.(-J^{-1}F_alpha)/|b| and find its root by secant
+ (no polynomial fit; equivalent to an infinitesimally small arc step). Task 2 — swap parameters: at FIXED alpha, find the fold in a
+ (F linear in a, F_a exact), giving a_fold(alpha); the edge is its maximum. A smooth interior maximum with the branch continuing to alpha<alpha_e
+ = vertical tangent confirmed without a sqrt fit; a jump in M/profile or no solution = foreign branch / termination.
+
+PREDICTIONS:
+ T1a lower n-turn alpha (N=4096) in [0.0923, 0.0927]: 80%; in [0.0924,0.0926]: 55%. Point guess 0.09255.
+ T1b |alpha_lower(8192)-alpha_lower(4096)| < 1e-5: 85%.
+ T1c the r14 value 0.09122 is outside the refined value +-3e-4 (i.e. r14 was off by >1e-3): 85%.
+ T1d upper n-turn found by fixed-alpha continuation from alpha=0.358: 80%; refined value within +-0.002 of 0.4445: 70%; |8192-4096|<1e-4: 75%.
+ T2a a_e(8192) within 1e-4 of 1.78574: 75%; a_e(8192) < a_e(4096): 65%.
+ T2b a_fold(alpha) has a smooth interior maximum (vertical tangent confirmed, same branch on both sides): 70%; foreign-branch jump / termination: 15%; ambiguous: 15%.
+ T2c alpha_e from the maximum within 0.005 of 0.2785: 70%.
+ T2d new refined a_e(4096) agrees with the sqrt fit 1.785737 within 3e-5: 60%.
+ T3 something stays open (N=8192 too slow, or upper turn not reached): 40%.
+
+ADDENDUM 2026-12-02 ~18:35 EET, written AFTER task-2 results at sigma=0.0075 were known (NON-BLIND), BEFORE the sigma=0.03 control run:
+ Extra control (cheap, not requested): same parameter-swap edge at sigma=0.03 (N=2048, 4096) to see whether the paper value a_e=1.63785+-2e-5
+ (r14, sqrt fit + 1st-order N extrapolation) carries the same sqrt-fit bias seen at 0.0075 (fit over-estimated a_e(4096) by 3.1e-5, alpha_e by -0.007).
+ X1 refined a_e(4096, sigma=0.03) is below r14's 1.6378655: 70%; by more than 2e-5: 45%.
+ X2 alpha_e(0.03) differs from 0.7758 by more than 0.003: 55%.
+ X3 the extrapolated a_e(0.03) still inside 1.63785+-5e-5: 65%.
+
+=== FOLLOW-UP 2026-12-02 ~19:20 EET: edge at sigma=0.015 (alpha_e, a_e), same parameter-swap method (edge.py), written BEFORE any sigma=0.015 run here ===
+CHECKED BEFOREHAND: sigma_stress_p1/se_s015N{2048,4096}.json (sedge march, last converged: N=4096 a=1.72284375, alpha*=0.49286, M=242.22; N=2048 a=1.72288281, alpha*=0.48997, M=242.36);
+ sqrt fits (analyze_out.txt): a_e 1.722864 (4096) / 1.722894 (2048), alpha_e 0.48318 / 0.48316, c=2.26, rms 6e-4. No refined sigma=0.015 edge data anywhere in audit/ (searched s0.015 files: only time marches / p=1.5).
+KNOWN (non-blind): from sigma=0.03 and 0.0075 here: sqrt-fit alpha_e error was +3e-4 (0.03: fit 0.7758, true 0.77607) and +6.9e-3 (0.0075: fit 0.2785, true 0.2854), i.e. fit too low; fit a_e error 3.1e-5 too high at 0.0075 (4096);
+ a_e converges ~2nd order in N (ratio ~4) at both sigma; a_e(N) decreases with N. Last-converged alpha lies ~0.002 above alpha_e at 0.0075 (0.2876 vs 0.2854).
+ Start profiles: N=4096 and N=2048 from their own sedge _last.npy; N=8192 from the converged N=4096 edge profile (not from N=2048).
+PREDICTIONS:
+ S1 alpha_e(4096) in [0.485,0.492]: 70%; in [0.4875,0.4905]: 45%; refined alpha_e > sqrt fit 0.4832: 90%; difference from 0.4832 > 3e-3: 70%; > 7e-3: 25%. Point guess 0.4885.
+ S2 a_e(4096) refined within 3e-5 of 1.722864 (sqrt fit): 55%; below the fit: 65%. Refined a_e(4096) point guess 1.72286.
+ S3 a_e(8192) < a_e(4096): 85%; a_e(4096)-a_e(8192) in [1e-6,2e-5]: 70%. ratio of successive diffs (2048->4096)/(4096->8192) between 2.5 and 6: 60%.
+ S4 |alpha_e(8192)-alpha_e(4096)| < 2e-4: 80%.
+ S5 no foreign-branch jump (M continuous, |lam0|<1e-10, smooth max): 85%.
+ S6 N=8192 completes within ~30 min wall: 75%.
